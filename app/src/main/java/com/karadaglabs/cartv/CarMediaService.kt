@@ -49,6 +49,8 @@ class CarMediaService : MediaLibraryService() {
 
         super.onCreate()
 
+        CarPlayerBridge.noteCarEvent(this, "MEDIA_SERVICE_CREATE")
+
         player =
             PlayerFactory.create(this)
 
@@ -123,8 +125,15 @@ class CarMediaService : MediaLibraryService() {
         controllerInfo: MediaSession.ControllerInfo
     ): MediaLibrarySession {
 
+        // Hangi denetleyici bağlandı (ör. Android Auto = gearhead); paket başına bir kez.
+        if (loggedControllers.add(controllerInfo.packageName)) {
+            CarPlayerBridge.noteCarEvent(this, "MEDIA_CONTROLLER", "pkg" to controllerInfo.packageName)
+        }
+
         return mediaLibrarySession
     }
+
+    private val loggedControllers = mutableSetOf<String>()
 
     override fun onDestroy() {
 

@@ -34,12 +34,14 @@ class CarMirrorService : CarAppService() {
     }
 
     override fun onCreateSession(): Session {
+        CarPlayerBridge.noteCarEvent(this, "MIRROR_SESSION")
         return CarMirrorSession()
     }
 
     override fun onCreateSession(
         sessionInfo: SessionInfo
     ): Session {
+        CarPlayerBridge.noteCarEvent(this, "MIRROR_SESSION")
         return CarMirrorSession()
     }
 }

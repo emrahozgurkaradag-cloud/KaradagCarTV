@@ -28,4 +28,7 @@ object CarPlayerBridge {
     val hasCarDiagnostics: Boolean = false
 
     fun carDiagnosticsText(context: android.content.Context): String = ""
+
+    /** play: teşhis olayı kaydedilmez. */
+    fun noteCarEvent(context: android.content.Context, name: String, vararg fields: Pair<String, Any?>) = Unit
 }

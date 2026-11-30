@@ -49,7 +49,14 @@ object CarPlayerBridge {
     fun carDiagnosticsText(context: android.content.Context): String {
         ProjectionDiag.init(context)
         ProjectionDiag.logAndroidAuto(context)
-        return ProjectionDiag.readAll(context)
+        val log = ProjectionDiag.readAll(context)
+        return ProjectionDiag.summary(context, log) + "\n\n--- Ayrıntılı kayıt ---\n" + log
+    }
+
+    /** Medya/yansıtma servislerinin araç olaylarını teşhis kaydına yazar. */
+    fun noteCarEvent(context: android.content.Context, name: String, vararg fields: Pair<String, Any?>) {
+        ProjectionDiag.init(context)
+        ProjectionDiag.event(name, *fields)
     }
 
     fun requestCarPermissions(activity: Activity) {
