@@ -429,9 +429,7 @@ class CarMediaService : MediaLibraryService() {
                                 id = LIVE_TV_HOSTED_ID,
                                 title = "Canlı TV araç ekranında açılır",
                                 subtitle =
-                                    "Kanal listesi ve IPTV videosu " +
-                                        "projection penceresinde. " +
-                                        "MediaSession Now Playing kullanılmaz."
+                                    "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                             )
                         ),
                         params
@@ -455,8 +453,7 @@ class CarMediaService : MediaLibraryService() {
                                 id = YOUTUBE_PHONE_ID,
                                 title = "YouTube araç ekranında açılır",
                                 subtitle =
-                                    "YouTube hosted WebView projection " +
-                                        "penceresinde gösterilir."
+                                    "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                             )
                         ),
                         params
@@ -480,8 +477,7 @@ class CarMediaService : MediaLibraryService() {
                                 id = GOOGLE_PHONE_ID,
                                 title = "Google araç ekranında açılır",
                                 subtitle =
-                                    "Arama hosted WebView projection " +
-                                        "penceresinde gösterilir."
+                                    "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                             )
                         ),
                         params
@@ -642,7 +638,7 @@ class CarMediaService : MediaLibraryService() {
                         createInfoItem(
                             YOUTUBE_PHONE_ID,
                             "YouTube araç ekranında açılır",
-                            "YouTube hosted WebView projection penceresinde."
+                            "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                         ),
 
                         null
@@ -659,7 +655,7 @@ class CarMediaService : MediaLibraryService() {
                         createInfoItem(
                             GOOGLE_PHONE_ID,
                             "Google araç ekranında açılır",
-                            "Arama hosted WebView projection penceresinde."
+                            "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                         ),
 
                         null
@@ -676,7 +672,7 @@ class CarMediaService : MediaLibraryService() {
                         createInfoItem(
                             LIVE_TV_HOSTED_ID,
                             "Canlı TV araç ekranında açılır",
-                            "IPTV videosu projection penceresinde."
+                            "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                         ),
 
                         null
@@ -746,7 +742,7 @@ class CarMediaService : MediaLibraryService() {
                         createInfoItem(
                             LIVE_TV_HOSTED_ID,
                             "Canlı TV araç ekranında açılır",
-                            "MediaSession Now Playing kullanılmaz."
+                            "Görüntü için uygulama listesinden ÖK TV'yi açın (park hâlinde)."
                         ),
 
                         null
