@@ -189,7 +189,14 @@ adb shell cmd package resolve-activity --components -a com.google.android.gms.ca
 
 # --- 2. KaradagCarTV projection (Play yükleyicisi olarak işaretli: test) --
 APK="$(ls app/build/outputs/apk/projection/debug/*.apk | head -1)"
-adb install -r -g -i com.android.vending "$APK" | tail -1
+# APP_INSTALLER=vending (varsayılan): Play kaydıyla; "sideload": telefonda
+# dosya yöneticisinden kurulmuş gibi (yükleyici kaydı yok).
+if [ "${APP_INSTALLER:-vending}" = sideload ]; then
+  adb install -r -g "$APK" | tail -1
+else
+  adb install -r -g -i com.android.vending "$APK" | tail -1
+fi
+log "uygulama yükleyicisi: $(adb shell dumpsys package $PKG | tr -d '\r' | grep -m1 -oE 'installerPackageName=[^ ]*')"
 adb shell am force-stop $PKG
 uid="$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')"
 STREAM="${STREAM_URL:-http://10.0.2.2:8088/test.ts}"
