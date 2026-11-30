@@ -193,6 +193,9 @@ APK="$(ls app/build/outputs/apk/projection/debug/*.apk | head -1)"
 # dosya yöneticisinden kurulmuş gibi (yükleyici kaydı yok).
 if [ "${APP_INSTALLER:-vending}" = sideload ]; then
   adb install -r -g "$APK" | tail -1
+elif [ "${APP_INSTALLER}" = packageinstaller ]; then
+  # Telefonda WhatsApp/dosya yöneticisinden kurulumdaki yükleyici kaydı
+  adb install -r -g -i com.google.android.packageinstaller "$APK" | tail -1
 else
   adb install -r -g -i com.android.vending "$APK" | tail -1
 fi
