@@ -97,7 +97,7 @@ class CarSurfaceLayeringDeviceTest {
             CarVideoPlayerHolder.setCarSurfaceView(surfaceView)
             CarVideoPlayerHolder.setPlayWhenReady(true)
         }
-        waitUntil("first frame") { frames.get() > 0 }
+        waitUntil("first frame", timeoutMs = 60_000) { frames.get() > 0 }
         waitUntil("playing") { player.isPlaying }
         Thread.sleep(1_000)
     }

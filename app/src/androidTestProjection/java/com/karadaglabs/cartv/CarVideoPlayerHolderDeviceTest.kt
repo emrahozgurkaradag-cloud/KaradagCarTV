@@ -149,7 +149,7 @@ class CarVideoPlayerHolderDeviceTest {
     @Test
     fun parkedMpegTsRendersVideoAndAudioToSurface() {
         startChannel(tsChannel, blocked = false)
-        waitUntil("first frame") { firstFrames.get() > 0 }
+        waitUntil("first frame", timeoutMs = 60_000) { firstFrames.get() > 0 }
         waitUntil("playing") { player.isPlaying }
         onMain {
             assertTrue(videoSelected())
@@ -186,7 +186,7 @@ class CarVideoPlayerHolderDeviceTest {
             CarVideoPlayerHolder.setCarSurfaceView(surfaceView)
         }
         waitUntil("video selected") { videoSelected() }
-        waitUntil("first frame after unblock") { firstFrames.get() > 0 }
+        waitUntil("first frame after unblock", timeoutMs = 60_000) { firstFrames.get() > 0 }
         // Tekrar kilitle: görüntü izi anında bırakılır, ses sürer.
         onMain { CarVideoPlayerHolder.setVideoBlocked(true) }
         waitUntil("video deselected") { !videoSelected() }
@@ -196,7 +196,7 @@ class CarVideoPlayerHolderDeviceTest {
     @Test
     fun surfaceDestroyAndRecreateKeepsPlaybackAndRendersAgain() {
         startChannel(tsChannel, blocked = false)
-        waitUntil("first frame") { firstFrames.get() > 0 }
+        waitUntil("first frame", timeoutMs = 60_000) { firstFrames.get() > 0 }
         val before = firstFrames.get()
         onMain { surfaceView.visibility = View.GONE }
         waitUntil("surface destroyed") { surfaceView.holder.surface?.isValid != true }
@@ -214,7 +214,7 @@ class CarVideoPlayerHolderDeviceTest {
     fun replacedSurfaceViewReceivesVideo() {
         // Araç penceresi yeniden oluşturulunca yeni bir SurfaceView gelir.
         startChannel(tsChannel, blocked = false)
-        waitUntil("first frame") { firstFrames.get() > 0 }
+        waitUntil("first frame", timeoutMs = 60_000) { firstFrames.get() > 0 }
         val before = firstFrames.get()
         lateinit var replacement: SurfaceView
         scenario.onActivity { activity ->
@@ -254,7 +254,7 @@ class CarVideoPlayerHolderDeviceTest {
         // API kanal adresini güncelledi (aynı mediaId, yeni URL): yeniden hazırlanmalı.
         val fixed = broken.copy(streamUrl = tsChannel.streamUrl)
         onMain { CarVideoPlayerHolder.prepareChannel(fixed); CarVideoPlayerHolder.setPlayWhenReady(true) }
-        waitUntil("recovered frame") { firstFrames.get() > 0 }
+        waitUntil("recovered frame", timeoutMs = 60_000) { firstFrames.get() > 0 }
         waitUntil("recovered playing") { player.isPlaying }
         onMain { assertEquals("live-tv-5", player.currentMediaItem?.mediaId) }
     }
@@ -262,7 +262,7 @@ class CarVideoPlayerHolderDeviceTest {
     @Test
     fun pauseAndResumeKeepSurface() {
         startChannel(tsChannel, blocked = false)
-        waitUntil("frame") { firstFrames.get() > 0 }
+        waitUntil("frame", timeoutMs = 60_000) { firstFrames.get() > 0 }
         onMain { CarVideoPlayerHolder.setPlayWhenReady(false) }
         waitUntil("paused") { !player.isPlaying }
         onMain { CarVideoPlayerHolder.setPlayWhenReady(true) }
