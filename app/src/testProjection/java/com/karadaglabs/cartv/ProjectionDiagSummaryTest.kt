@@ -26,6 +26,17 @@ class ProjectionDiagSummaryTest {
     }
 
     @Test
+    fun realCarLogWithCompatControllerCountsAsAndroidAutoMedia() {
+        // 09.12.2026 Peugeot kaydı: AA medya bölümü açıldı, ÖK TV hiç bağlanmadı.
+        val log = listOf(
+            line("14:04:29.347", "MEDIA_SERVICE_CREATE"),
+            line("14:04:29.630", "MEDIA_CONTROLLER pkg=android.media.session.MediaController")
+        ).joinToString("\n")
+        val v = verdict(log)
+        assertTrue(v, v.contains("ÖK TV servisini hiç başlatmadı"))
+    }
+
+    @Test
     fun hostLoadFailureIsReportedWithError() {
         val log = listOf(
             line("14:05:00.000", "SERVICE_BIND hostReady=false"),

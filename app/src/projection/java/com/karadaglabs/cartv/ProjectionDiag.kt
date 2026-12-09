@@ -169,7 +169,14 @@ object ProjectionDiag {
         }
         fun at(line: String?) = line?.substringBefore(" +")?.take(19) ?: "yok"
 
-        val aaMedia = last("MEDIA_CONTROLLER", "pkg=com.google.android.projection.gearhead")
+        // Android Auto medya tarayıcısı Media3'e çoğu zaman kendi paketiyle
+        // değil, genel uyumluluk denetleyicisi olarak bağlanır (gerçek araç
+        // kaydı: pkg=android.media.session.MediaController).
+        val aaMedia = lines.lastOrNull {
+            it.contains("EVT=MEDIA_CONTROLLER") &&
+                (it.contains("pkg=com.google.android.projection.gearhead") ||
+                    it.contains("pkg=android.media.session.MediaController"))
+        }
         val mirror = last("MIRROR_SESSION")
         val bind = last("SERVICE_BIND")
         val hostFail = last("HOST_LOAD", "ok=false")
